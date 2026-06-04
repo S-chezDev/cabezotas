@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Cabezones de Fútbol</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/porterias.css" />
+  <link rel="stylesheet" href="css/ui-animations.css" />
+</head>
+<body>
+  <div id="orientation-warning" hidden>
+    <p>Gira el dispositivo al modo horizontal para jugar.</p>
+  </div>
+
+  <div id="game-container">
+    <div id="game-stage">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+      <div id="field-overlay" class="hidden" aria-hidden="true">
+        <div id="goal-left" class="porteria porteria-izq">
+          <div class="porteria-visual">
+            <div class="porteria-floor"></div>
+            <div class="porteria-frame"></div>
+            <div class="porteria-net"></div>
+          </div>
+        </div>
+        <div id="goal-right" class="porteria porteria-der">
+          <div class="porteria-visual">
+            <div class="porteria-floor"></div>
+            <div class="porteria-frame"></div>
+            <div class="porteria-net"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-menu" class="screen overlay-ui">
+        <h1>Cabezones de Fútbol</h1>
+        <p id="loading-text">Cargando…</p>
+        <p id="keyboard-hint" class="hint">
+          Izquierda: W saltar, A/D mover, <strong>Espacio</strong> disparar<br />
+          Derecha: ↑ saltar, ←/→ mover, <strong>0</strong> disparar
+        </p>
+        <button type="button" id="btn-play" class="btn-primary">Jugar local 1 vs 1</button>
+      </div>
+
+      <div id="screen-game" class="screen overlay-ui hidden">
+        <div id="hud">
+          <span class="score"><span id="score-left">0</span></span>
+          <span id="match-timer">1:30</span>
+          <span class="score"><span id="score-right">0</span></span>
+        </div>
+        <div id="double-goal-badge" class="badge-double" hidden>¡Gol doble!</div>
+        <p id="match-result" class="match-result hidden"></p>
+        <button type="button" id="btn-menu" class="btn-secondary">Menú</button>
+      </div>
+    </div>
+
+    <div id="touch-controls" hidden>
+      <div class="touch-side touch-left">
+        <button type="button" data-player="left" data-action="left" aria-label="Mover izquierda">◀</button>
+        <button type="button" data-player="left" data-action="right" aria-label="Mover derecha">▶</button>
+        <button type="button" data-player="left" data-action="jump" class="btn-action">Saltar</button>
+        <button type="button" data-player="left" data-action="shoot" class="btn-action btn-shoot">⚽</button>
+      </div>
+      <div class="touch-side touch-right">
+        <button type="button" data-player="right" data-action="left" aria-label="Mover izquierda">◀</button>
+        <button type="button" data-player="right" data-action="right" aria-label="Mover derecha">▶</button>
+        <button type="button" data-player="right" data-action="jump" class="btn-action">Saltar</button>
+        <button type="button" data-player="right" data-action="shoot" class="btn-action btn-shoot">⚽</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="winner-dialog" class="winner-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="winner-title">
+    <div class="winner-dialog-backdrop"></div>
+    <div class="winner-dialog-panel">
+      <div id="winner-emoji" class="winner-emoji">🏆</div>
+      <h2 id="winner-title">¡Victoria!</h2>
+      <p id="winner-message"></p>
+      <div class="winner-dialog-actions">
+        <button type="button" id="btn-winner-replay" class="btn-primary">Jugar de nuevo</button>
+        <button type="button" id="btn-winner-menu" class="btn-secondary-dialog">Menú</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ball.js"></script>
+  <script src="js/powers.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

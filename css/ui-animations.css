@@ -1,0 +1,146 @@
+.badge-double {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff5722;
+  color: #fff;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  animation: pulse-double 1s ease-in-out infinite;
+  pointer-events: none;
+  box-shadow: 0 2px 10px rgba(255, 87, 34, 0.6);
+}
+
+.badge-double[hidden] {
+  display: none;
+}
+
+@keyframes pulse-double {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+#screen-menu {
+  animation: fade-in 0.4s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Diálogo flotante de ganador */
+.winner-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.winner-dialog.hidden {
+  display: none;
+}
+
+.winner-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  animation: fade-in 0.3s ease;
+}
+
+.winner-dialog-panel {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(160deg, #1b5e20, #2e7d32 45%, #1b3d1b);
+  border: 3px solid #ffd54f;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow:
+    0 0 40px rgba(255, 213, 79, 0.35),
+    0 16px 48px rgba(0, 0, 0, 0.5);
+  animation: winner-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.winner-emoji {
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  animation: winner-bounce 0.8s ease infinite;
+}
+
+.winner-dialog-panel h2 {
+  font-size: 1.75rem;
+  color: #ffd54f;
+  margin-bottom: 0.75rem;
+}
+
+.winner-dialog-panel p {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  margin-bottom: 1.5rem;
+}
+
+.winner-dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.winner-dialog-actions .btn-primary {
+  width: 100%;
+  max-width: 240px;
+}
+
+.btn-secondary-dialog {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+@keyframes winner-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes winner-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.05);
+  }
+}

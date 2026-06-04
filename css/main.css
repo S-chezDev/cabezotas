@@ -1,0 +1,257 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0a1628;
+  color: #fff;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#game-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#game-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  max-width: 100vw;
+  max-height: 100vh;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  background: #1a3a1a;
+}
+
+#field-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#field-overlay.hidden {
+  display: none;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.overlay-ui > * {
+  pointer-events: auto;
+}
+
+#screen-menu h1 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  margin-bottom: 1rem;
+}
+
+.hint {
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  text-align: center;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  padding: 0 1rem;
+}
+
+#loading-text {
+  margin-bottom: 1rem;
+  min-height: 1.2em;
+  max-width: 90%;
+  text-align: center;
+  line-height: 1.45;
+  white-space: pre-line;
+  font-size: 0.9rem;
+}
+
+#loading-text.loading-error {
+  color: #ffab91;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.btn-primary,
+.btn-secondary {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #4caf50, #2e7d32);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#hud {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12%;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  font-weight: 700;
+  text-shadow: 0 2px 4px #000;
+  pointer-events: none;
+}
+
+#match-timer {
+  background: rgba(0, 0, 0, 0.55);
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.match-result {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  background: rgba(0, 0, 0, 0.75);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.match-result.hidden {
+  display: none;
+}
+
+#touch-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.touch-side {
+  position: absolute;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.touch-left {
+  left: 8px;
+}
+
+.touch-right {
+  right: 8px;
+}
+
+.touch-side button {
+  pointer-events: auto;
+  min-width: 48px;
+  min-height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.touch-side .btn-action {
+  border-radius: 12px;
+  min-width: 56px;
+  font-size: 0.75rem;
+}
+
+.touch-side .btn-shoot {
+  background: rgba(76, 175, 80, 0.45);
+}
+
+#orientation-warning {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0a1628;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+#orientation-warning[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  #screen-menu {
+    justify-content: flex-end;
+    padding-bottom: 28%;
+  }
+
+  .btn-primary {
+    width: 80%;
+    max-width: 280px;
+  }
+}
